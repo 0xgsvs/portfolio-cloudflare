@@ -31,7 +31,7 @@ bun run preview
 
 - `src/data/site.ts`: identity, contact, Freight Delay facts, public repositories, planned work, tools, and homepage section index.
 - `src/data/posts.ts`: article content and frontmatter.
-- `src/pages/`: home, writing, contact, tools, guestbook, secret, and 404.
+- `src/pages/`: home, career, writing, contact, tools, guestbook, secret, and 404.
 - `src/styles/manual.css`: the full design system.
 - `public/contact.txt`: the vCard served at `/contact.txt`.
 - `public/og.png`: 1200x630 social card used by every page.
@@ -52,5 +52,10 @@ The site is a static Cloudflare Pages deployment: build with `bun run build`, pu
 
 ## Known placeholders
 
-- `public/cv-placeholder.pdf` is a labelled placeholder, not the real CV.
 - The guestbook opens a GitHub issue in a repository that must be public with Issues enabled.
+
+## CV
+
+`public/venkat-sundaraneedi-cv.pdf` is the real one-page CV. The Typst source lives outside this repository at `/home/greed/job-search/cv/cv.typ`; rebuild and copy the PDF into `public/` when it changes.
+
+`/career` is the recruiter page: experience, programs, projects with links, open source, skills, education, and contact, all from `site.career` in `src/data/site.ts`. The rest of the site stays personal.

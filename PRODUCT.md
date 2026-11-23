@@ -28,19 +28,20 @@ Undecided: no formal one-sentence positioning statement has been confirmed. The 
 
 ## Capabilities and Constraints
 
-- Static pages: home, contact, tools, writing index and article pages, guestbook, secret, and a 404 with a command-line index.
+- Static pages: home, career, contact, tools, writing index and article pages, guestbook, secret, and a 404 with a command-line index.
+- `/career` is the recruiter surface: experience with dates, programs, projects with source links, open source, skills, education, and languages. The homepage stays personal and links to it from See also, Files, contact, and the command palette.
 - The homepage includes a leisure index for games, novels, retro emulation, and homelab/self-hosting exploration.
 - No backend or database. The guestbook opens a prefilled GitHub issue; there is no on-site submission or storage.
 - Contribution activity is fetched client-side from a third-party GitHub contributions API; private contributions are not included.
 - No RSS feed exists.
-- A CV download is present as a labelled placeholder PDF until the real document is supplied.
+- A CV download serves the real one-page PDF at `/venkat-sundaraneedi-cv.pdf`.
 - Decorative motion respects `prefers-reduced-motion`; the command palette is a native modal dialog with keyboard navigation and restored focus.
 - Open: the four projects on the homepage are labelled as personal projects with public MVPs; production hardening is out of scope.
 - Open: four projects are selected; see `PROJECTS.md` for scope, milestones, and proof.
 
 ## Brand Commitments
 
-- Name: Venkat Sundaraneedi. Handle: `0xgsvs`. Domain: `0xgsvs.dev`.
+- Name: Venkat Sundaraneedi. Handle: `0xgsvs`. Domain: `0xgsvs.dev`. Role string: `Rust / Solana Engineer` in titles, the vCard, the CV, and `/career`.
 - Existing voice is printed-manual framing with terminal affordances, direct and informal, with hidden routes and easter eggs.
 - These identity choices come from the incumbent site; the user has not stated whether they are fixed for future work.
 
@@ -49,8 +50,8 @@ Undecided: no formal one-sentence positioning statement has been confirmed. The 
 - GitHub profile `0xgsvs` with real contribution data (314 contributions in the last year at the time of writing), and the Trana Protocol repository (Freight Delay) at `ChaosCore-labs/Trana_Protocol`, deployed on Solana devnet with 38 passing LiteSVM tests and a devnet end-to-end run.
 - Professional experience includes Rust API services, WebSocket systems, blockchain indexing, Docker, and metrics with Prometheus and Grafana.
 - Three on-site articles under `/writing`.
-- `public/contact.txt` vCard and `public/cv-placeholder.pdf`.
-- Absent: the real CV, and any testimonials, case studies, or benchmarks. The four projects are personal MVPs by design, not production services.
+- `public/contact.txt` vCard and `public/venkat-sundaraneedi-cv.pdf`, the real CV (one page, Typst build kept outside the repo).
+- Absent: testimonials, case studies, and benchmarks. The four projects are personal MVPs by design, not production services.
 
 ## Product Principles
 

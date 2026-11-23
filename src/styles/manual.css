@@ -795,7 +795,9 @@ code {
 }
 
 .work-side .status {
-  display: inline-block;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
   margin-top: 0.5rem;
   border: 1px solid var(--ink-3);
   padding: 0.05rem 0.35rem;

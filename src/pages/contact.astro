@@ -6,7 +6,7 @@ import { site } from "../data/site";
 
 <Manual
   title="Contact — Venkat Sundaraneedi"
-  description="Contact Venkat Sundaraneedi, Rust and Solana systems engineer."
+  description="Contact Venkat Sundaraneedi, Rust / Solana Engineer."
   manTitle="Contact"
   manNumber="1"
   sectionLabel="User Commands"
@@ -21,7 +21,8 @@ import { site } from "../data/site";
   <Fragment slot="actions">
     <a class="action action--solid" href={`mailto:${site.email}`}>Email <span class="arrow" aria-hidden="true">↗</span></a>
     <a class="action" href={site.github} target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
-    <a class="action" href="/cv-placeholder.pdf" download="venkat-cv.pdf">Download CV <span class="arrow" aria-hidden="true">↓</span></a>
+    <a class="action" href="/career">Career</a>
+    <a class="action" href="/venkat-sundaraneedi-cv.pdf" download="venkat-sundaraneedi-cv.pdf">Download CV <span class="arrow" aria-hidden="true">↓</span></a>
   </Fragment>
 
   <section class="section" id="contact">
@@ -47,8 +48,8 @@ import { site } from "../data/site";
         </div>
         <div>
           <dt>CV</dt>
-          <dd><a href="/cv-placeholder.pdf" download="venkat-cv.pdf">venkat-cv.pdf</a></dd>
-          <span class="placeholder">Placeholder</span>
+          <dd><a href="/venkat-sundaraneedi-cv.pdf" download="venkat-sundaraneedi-cv.pdf">venkat-sundaraneedi-cv.pdf</a></dd>
+          <span class="placeholder">PDF</span>
         </div>
       </dl>
     </div>
@@ -74,6 +75,11 @@ import { site } from "../data/site";
         <dt>Plain text</dt>
         <dd><a href="/contact.txt">contact.txt</a> — vCard, one request</dd>
         <span class="placeholder">Static</span>
+      </div>
+      <div>
+        <dt>Career</dt>
+        <dd><a href="/career">career(1)</a> — experience, projects, and CV in one entry</dd>
+        <span class="placeholder">Recruiter view</span>
       </div>
       <div>
         <dt>Guestbook</dt>

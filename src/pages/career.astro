@@ -1,0 +1,267 @@
+---
+import Manual from "../layouts/Manual.astro";
+import { site, career } from "../data/site";
+
+const cvHref = "/venkat-sundaraneedi-cv.pdf";
+const sections = [
+  { id: "summary", label: "Summary", n: "01" },
+  { id: "experience", label: "Experience", n: "02" },
+  { id: "programs", label: "Programs", n: "03" },
+  { id: "projects", label: "Projects", n: "04" },
+  { id: "open-source", label: "Open source", n: "05" },
+  { id: "skills", label: "Skills", n: "06" },
+  { id: "education", label: "Education", n: "07" },
+  { id: "contact", label: "Contact", n: "08" },
+];
+---
+
+<Manual
+  title="Career — Venkat Sundaraneedi, Rust / Solana Engineer"
+  description="Recruiter view: experience, programs, shipped Solana security tooling, open source, skills, and contact details for Venkat Sundaraneedi."
+  manTitle="Career"
+  manNumber="1"
+  sectionLabel="Employment Manual"
+  tagline="The recruiter view. Everything a hiring loop asks for, in one entry. The personal site starts at /."
+  activeNav="career"
+  index={sections}
+>
+  <Fragment slot="actions">
+    <a class="action action--solid" href={cvHref} download="venkat-sundaraneedi-cv.pdf">
+      Download CV <span class="arrow" aria-hidden="true">↓</span>
+    </a>
+    <a class="action" href={`mailto:${site.email}`}>Email</a>
+    <a class="action" href={site.github} target="_blank" rel="noopener noreferrer">
+      GitHub <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+  </Fragment>
+
+  <section class="section" id="summary">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2>Summary</h2>
+    </div>
+    <p class="lede">{career.summary}</p>
+    <dl class="facts">
+      <div>
+        <dt>Role</dt>
+        <dd>{site.role}</dd>
+      </div>
+      <div>
+        <dt>Availability</dt>
+        <dd>{career.availability.status}</dd>
+      </div>
+      <div>
+        <dt>Location</dt>
+        <dd>{career.availability.location} · {career.availability.remote}</dd>
+      </div>
+      <div>
+        <dt>Focus</dt>
+        <dd>{career.availability.focus}</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="section" id="experience">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2>Experience</h2>
+    </div>
+    {
+      career.experience.map((job) => (
+        <article class="work-entry">
+          <div class="work-side">
+            {job.period}
+            <span class="status">{job.location}</span>
+          </div>
+          <div>
+            <h3 class="work-title">{job.employer}</h3>
+            <p class="work-desc">{job.role}</p>
+            <ul class="career-list">
+              {job.bullets.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))
+    }
+  </section>
+
+  <section class="section" id="programs">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2>Programs</h2>
+      <p class="section-deck">Cohorts that produced the shipped work below.</p>
+    </div>
+    {
+      career.programs.map((program) => (
+        <article class="work-entry">
+          <div class="work-side">{program.period}</div>
+          <div>
+            <h3 class="work-title">{program.name}</h3>
+            <p class="work-desc">{program.role}</p>
+            <ul class="career-list">
+              {program.bullets.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))
+    }
+  </section>
+
+  <section class="section" id="projects">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2>Projects</h2>
+      <p class="section-deck">Shipped work links to source and names its proof.</p>
+    </div>
+    {
+      career.projects.map((project) => (
+        <article class="work-entry">
+          <div class="work-side">
+            {project.stack}
+            <span class="status status--live">{project.evidence}</span>
+          </div>
+          <div>
+            <h3 class="work-title">
+              <a href={project.repo} target="_blank" rel="noopener noreferrer">{project.name} →</a>
+            </h3>
+            <p class="work-desc">{project.what}</p>
+            <ul class="career-list">
+              {project.bullets.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+            <div class="work-links">
+              <a href={project.repo} target="_blank" rel="noopener noreferrer">Source</a>
+              {"explorer" in project && project.explorer && (
+                <a href={project.explorer} target="_blank" rel="noopener noreferrer">Devnet program</a>
+              )}            </div>
+          </div>
+        </article>
+      ))
+    }
+    <p class="muted small career-note">
+      Personal projects, shipped as public MVPs. Production hardening is out of scope for each;
+      Freight Delay is the exception, carrying the Turbin3 capstone work and running on devnet.
+    </p>
+  </section>
+
+  <section class="section" id="open-source">
+    <div class="section-head">
+      <span class="section-num">05</span>
+      <h2>Open source</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        {career.openSource.bullets.map((bullet) => <li>{bullet}</li>)}
+      </ul>
+      <p>
+        <a class="more" href={career.openSource.link} target="_blank" rel="noopener noreferrer">
+          All nixpkgs pull requests
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="section-head">
+      <span class="section-num">06</span>
+      <h2>Skills</h2>
+    </div>
+    <dl class="files">
+      {
+        career.skills.map((group) => (
+          <div>
+            <dt>{group.role}</dt>
+            <dd>{group.items.join(" · ")}</dd>
+            <span class="placeholder">{group.items.length} items</span>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="section" id="education">
+    <div class="section-head">
+      <span class="section-num">07</span>
+      <h2>Education</h2>
+    </div>
+    <dl class="files">
+      <div>
+        <dt>Degree</dt>
+        <dd>{career.education.degree}</dd>
+        <span class="placeholder">{career.education.period}</span>
+      </div>
+      <div>
+        <dt>School</dt>
+        <dd>{career.education.school}</dd>
+        <span class="placeholder">Graduated 2024</span>
+      </div>
+      <div>
+        <dt>Languages</dt>
+        <dd>{career.languages.join(" · ")}</dd>
+        <span class="placeholder">Spoken</span>
+      </div>
+    </dl>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="section-head">
+      <span class="section-num">08</span>
+      <h2>Contact</h2>
+      <p class="section-deck">Email first. The PDF is one page and matches this page.</p>
+    </div>
+    <dl class="files">
+      <div>
+        <dt>Email</dt>
+        <dd><a href={`mailto:${site.email}`} translate="no">{site.email}</a></dd>
+        <span class="placeholder">Fastest</span>
+      </div>
+      <div>
+        <dt>Phone</dt>
+        <dd><a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a></dd>
+        <span class="placeholder">India</span>
+      </div>
+      <div>
+        <dt>CV</dt>
+        <dd><a href={cvHref} download="venkat-sundaraneedi-cv.pdf">venkat-sundaraneedi-cv.pdf</a></dd>
+        <span class="placeholder">PDF · 1 page</span>
+      </div>
+      <div>
+        <dt>Source</dt>
+        <dd><a href={site.github} target="_blank" rel="noopener noreferrer">github.com/0xgsvs</a></dd>
+        <span class="placeholder">Public</span>
+      </div>
+    </dl>
+    <p class="muted small career-note">
+      The rest of this site is the personal one: writing, tools, games, and a guestbook. Start at <a href="/">the home page</a>.
+    </p>
+  </section>
+
+  <style>
+    .career-list {
+      margin-top: 0.6rem;
+      padding-left: 1.1rem;
+      max-width: 68ch;
+      font-size: var(--text-sm);
+      color: var(--ink-2);
+      overflow-wrap: anywhere;
+    }
+    .career-list li + li {
+      margin-top: 0.3rem;
+    }
+    .career-note {
+      margin-top: 1.25rem;
+    }
+    #summary .facts {
+      margin-top: 1.25rem;
+    }
+    #experience .work-entry:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+    }
+  </style>
+</Manual>

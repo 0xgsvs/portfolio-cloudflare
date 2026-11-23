@@ -3,9 +3,13 @@ VERSION:3.0
 FN:Venkat Sundaraneedi
 N:Sundaraneedi;Venkat;;;
 ORG:0xgsvs
-TITLE:Rust & Solana Systems Engineer
+TITLE:Rust / Solana Engineer
+TEL;TYPE=cell:+91 85006 43748
+ADR;TYPE=home:;;;Hyderabad, Telangana;;;India
 EMAIL:venkat.subrahmanyam.34@gmail.com
 URL:https://0xgsvs.dev
+URL:https://0xgsvs.dev/career
+URL:https://0xgsvs.dev/venkat-sundaraneedi-cv.pdf
 GITHUB:https://github.com/0xgsvs
-NOTE:Freight Delay on Solana devnet. Rust, Solana, Nix. Arch/NixOS dual boot.
+NOTE:Freight Delay on Solana devnet. Rust, Solana, Nix. Available for full-time roles, open to remote.
 END:VCARD

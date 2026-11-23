@@ -7,9 +7,11 @@ Four deep projects, chosen 2026-11-16. Three are new Solana security tools; one 
 | # | Repo | Type | Status | Why |
 |---|---|---|---|---|
 | 1 | [`pgjobq`](https://github.com/0xgsvs/pgjobq) | Rust backend | MVP | Finish the existing `jobq`; proves production Rust, Postgres, and operability. |
-| 2 | [`solana-guard`](https://github.com/0xgsvs/solana-guard) | Security tool | MVP | Static analysis for Solana programs; flagship for the Rektoff direction. |
-| 3 | [`svm-fuzz`](https://github.com/0xgsvs/svm-fuzz) | Security tool | MVP | LiteSVM invariant fuzzer; deep testing and reproducible bug finding. |
-| 4 | [`svm-range`](https://github.com/0xgsvs/svm-range) | Security content | MVP | Vulnerable Solana programs with exploits, patches, and write-ups. |
+| 2 | [`solana-guard`](https://github.com/0xgsvs/solana-guard) | Security tool | MVP · 6 rules | Static analysis for Solana programs; flagship for the Rektoff direction. |
+| 3 | [`svm-fuzz`](https://github.com/0xgsvs/svm-fuzz) | Security tool | MVP · 18 tests | LiteSVM invariant fuzzer; deep testing and reproducible bug finding. |
+| 4 | [`svm-range`](https://github.com/0xgsvs/svm-range) | Security content | MVP · 3 of 6 challenges | Vulnerable Solana programs with exploits, patches, and write-ups. |
+
+Public counts follow what is shipped today: `solana-guard` has six rules (no PDA rule yet; PDA seed collision is the next milestone), and `svm-range` ships three challenges against the six-to-eight target.
 
 All four repositories are public and contain MVPs. They are personal projects; production hardening is out of scope.
 
