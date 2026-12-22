@@ -27,7 +27,9 @@
     const start = root.querySelector<HTMLElement>("[data-start]");
     const end = root.querySelector<HTMLElement>("[data-end]");
     const tbody = root.querySelector("tbody");
-    const api = "https://github-contributions-api.jogruber.de/v4/0xgsvs?y=last";
+    const api = import.meta.env.DEV
+      ? "https://github-contributions-api.jogruber.de/v4/0xgsvs?y=last"
+      : "/api/activity";
     const dayFormat = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 
     type Day = { date: string; count: number };
@@ -82,7 +84,11 @@
       root.setAttribute("aria-busy", "false");
     };
 
-    fetch(api, { signal: AbortSignal.timeout(8000) })
+    fetch(api, {
+      signal: AbortSignal.timeout(8000),
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+    })
       .then((response) => {
         if (!response.ok) throw new Error("contribution service returned " + response.status);
         return response.json();
