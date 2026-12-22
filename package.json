@@ -10,16 +10,17 @@
     "prepare": "vp config"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.5",
-    "astro": "^7.4.12"
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.3"
   },
   "devDependencies": {
-    "typescript": "^7.0.2",
-    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
-    "vite-plus": "1.10.0"
+    "typescript": "^7.1.2",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001",
+    "vite-plus": "1.11.1"
   },
   "overrides": {
-    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001",
+    "css-what": "8.1.0"
   },
   "packageManager": "bun@1.4.4"
 }
